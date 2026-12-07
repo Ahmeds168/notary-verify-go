@@ -31,11 +31,11 @@ var ErrBadHash = errors.New("hash must be 64 hex characters (SHA-256), optionall
 
 // Record is what the contract stores for a notarized document.
 type Record struct {
-	Hash      string    `json:"hash"`
-	Exists    bool      `json:"exists"`
-	Submitter string    `json:"submitter,omitempty"`
+	Hash      string     `json:"hash"`
+	Exists    bool       `json:"exists"`
+	Submitter string     `json:"submitter,omitempty"`
 	Timestamp *time.Time `json:"timestamp,omitempty"`
-	Label     string    `json:"label,omitempty"`
+	Label     string     `json:"label,omitempty"`
 }
 
 // Client talks to one contract through one RPC endpoint.
