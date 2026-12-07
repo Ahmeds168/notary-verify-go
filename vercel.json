@@ -1,4 +1,0 @@
-{
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?path=$1" }],
-  "functions": { "api/index.go": { "maxDuration": 15 } }
-}
