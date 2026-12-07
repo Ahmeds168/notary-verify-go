@@ -1,0 +1,5 @@
+/notary-verify
+/server
+*.test
+*.out
+.env
