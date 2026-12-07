@@ -34,7 +34,7 @@ type Record struct {
 	Hash      string    `json:"hash"`
 	Exists    bool      `json:"exists"`
 	Submitter string    `json:"submitter,omitempty"`
-	Timestamp time.Time `json:"timestamp,omitempty"`
+	Timestamp *time.Time `json:"timestamp,omitempty"`
 	Label     string    `json:"label,omitempty"`
 }
 
@@ -171,7 +171,8 @@ func DecodeVerify(b []byte) (Record, error) {
 	if !ts.IsInt64() {
 		return Record{}, errors.New("verify: timestamp out of range")
 	}
-	r.Timestamp = time.Unix(ts.Int64(), 0).UTC()
+	t := time.Unix(ts.Int64(), 0).UTC()
+	r.Timestamp = &t
 
 	off := new(big.Int).SetBytes(word(2))
 	if !off.IsInt64() || off.Int64()+32 > int64(len(b)) {

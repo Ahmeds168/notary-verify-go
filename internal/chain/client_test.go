@@ -57,7 +57,7 @@ func TestDecodeVerify(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !rec.Exists || rec.Submitter != sub || rec.Label != "contract.pdf" ||
-		!rec.Timestamp.Equal(time.Unix(1730800000, 0)) {
+		rec.Timestamp == nil || !rec.Timestamp.Equal(time.Unix(1730800000, 0)) {
 		t.Fatalf("unexpected record: %+v", rec)
 	}
 
@@ -69,7 +69,7 @@ func TestDecodeVerify(t *testing.T) {
 	}
 
 	rec, err = DecodeVerify(encodeVerify("0x"+strings.Repeat("0", 40), 0, "", false))
-	if err != nil || rec.Exists {
+	if err != nil || rec.Exists || rec.Timestamp != nil {
 		t.Fatalf("missing record should decode as not existing: %+v %v", rec, err)
 	}
 }
