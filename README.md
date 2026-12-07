@@ -1,5 +1,7 @@
 # notary-verify-go
 
+[![CI](https://github.com/Ahmeds168/notary-verify-go/actions/workflows/ci.yml/badge.svg)](https://github.com/Ahmeds168/notary-verify-go/actions/workflows/ci.yml)
+
 A small Go HTTP service that checks whether a file was notarized on the blockchain.
 
 Send it a file (or a SHA-256 hash) and it tells you whether that exact file was recorded by the
