@@ -38,6 +38,10 @@ go run ./cmd/server                      # listens on :8080
 docker build -t notary-verify . && docker run -p 8080:8080 notary-verify
 ```
 
+It also runs on **Vercel** as a Go serverless function: `api/index.go` serves the same routes plus a small
+upload page, and `vercel.json` sends every path to it. On Vercel, uploads are capped at 4 MB, Vercel's
+request-body limit, and the cache and rate limiter live per warm instance.
+
 | Variable | Default |
 |---|---|
 | `PORT` | `8080` |
